@@ -1,0 +1,1 @@
+In the first week (May 25th to May 31st), I fully set up my development environment and began working with the discrete context vectors using Idio's Spotlight model editor.
