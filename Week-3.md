@@ -1,0 +1,9 @@
+In week 3, I started working on integrating the relevant code I wrote so far into the main Spotlight codebase. 
+
+## Adding breeze, moving to Scala 2.10
+The hard part here was not really writing the code per se, but more integrating it and its dependencies into Spotlight. I'm using Breeze for different linear algebra operations and reading csv data into matrices, and some functionality I was making use of was not added until version `0.10`. That version also needs at least Scala version `2.10`, and Spotlight currently runs on Scala `2.9.x`. Luckily [tgalery](https://github.com/tgalery) already has a branch migrating Spotlight to `2.10`, so after some back and forth in git I finally created a branch off of one of his branches, which I'm now working on. 
+
+## Implementing ContextSimilarity trait with vector models
+In terms of actual code, I cleaned up the vector model wrapper I wrote the previous week, and created a new class, `VectorContextSimilarity` in within Spotlight, which implements the `ContextSimilarity` trait. The actual implementation of the `score` method is not exactly final at this point (it will later involve a log-linear model, but that may happen in a different layer), and the `nilScore` is actually not yet implemented (I'm not totally sure yet if it's needed in this model and how it should be correctly implemented).
+
+My fork of Spotlight can be found [here](https://github.com/phdowling/dbpedia-spotlight) (branch is `feature/better-context-vectors`), and the code I've so far integrated is [here](https://github.com/phdowling/dbpedia-spotlight/commit/897002ec2671311d775ae7dd576278a0b75adb08).
