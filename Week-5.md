@@ -1,0 +1,5 @@
+In week 4 I basically worked on fixing the problems I was having with training a large model using Wiki2Vec. I worked out some ways to conserve memory, such as early pruning of the vocabulary and freeing up the full vocabulary after it was trimmed down to the final vocabulary. I created a pull request to Gensim for the second change, since it significantly cuts down the peak memory usage when the vocabulary is large, but has not negative impact otherwise.
+
+In practice, we collect upwards of 25 million word types, but only end up training on a vocabulary of 4 million words or so, for one because we limit the vocabulary to those which have sufficient occurrences in the corpus, and also because the machine I'm training on simply doesn't have enough RAM to hold the matrices needed for a larger model.
+
+In any case, training is now working and I have my first full model. I also spent some more time looking at integrating the code I wrote into the full codebase, which is the main focus of Week 6.
