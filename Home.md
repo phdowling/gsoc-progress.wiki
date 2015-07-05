@@ -9,3 +9,5 @@
 [[Week 4|Week 4]]: Training Word2vec on Wikipedia with annotated DBpedia entities, part 1
 
 [[Week 5|Week 5]]: Training Word2vec on Wikipedia with annotated DBpedia entities, part 2
+
+[[Week 6|Week 6]]: Full integration of vector based disambiguation into Spotlight
