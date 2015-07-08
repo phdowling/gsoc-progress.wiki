@@ -1,4 +1,4 @@
-This week started with some bugfixing - turns out my code from last week was not actually building properly (and that pressing `make` in IntelliJ is not the same as running `mvn package` ;)). We removed dependencies to an older breeze library and are working towards completing the move to Scala 2.10.
+This week (15th to 21st June) started with some bugfixing - turns out my code from last week was not actually building properly (and that pressing `make` in IntelliJ is not the same as running `mvn package` ;)). We removed dependencies to an older breeze library and are working towards completing the move to Scala 2.10.
 
 Other than that, I began working on training Word2Vec models. I used Wiki2Vec to download and prepare a corpus, both in stemmed and unstemmed form. I discovered that the cleanup of sentences could be improved upon - namely by more aggressively removing punctuation - and am working on integrating this step into our preprocessing pipeline. 
 
