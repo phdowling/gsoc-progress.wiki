@@ -1,4 +1,4 @@
-This week was mostly about finding a good way to deal with vectors in Scala, and importing Word2Vec data to use within Scala. 
+This week (1st-7th of June) was mostly about finding a good way to deal with vectors in Scala, and importing Word2Vec data to use within Scala. 
 
 ## Using Word2Vec in Scala
 In order to eventually apply models like Word2Vec in DBpedia Spotlight, it was necessary to find a good way to generate the vectors and use them within Scala. While there are Java tools for computing Word2Vec (e.g. [deeplearning4j](http://deeplearning4j.org/word2vec.html)), we figured that there is actually no need for doing this, since in Spotlight we are only interested in finally using the vectors. I thus decided to use Gensim for generating vector models, and then write simple wrappers for *using* those models in Spotlight. 
