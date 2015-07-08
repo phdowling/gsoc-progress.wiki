@@ -1,4 +1,4 @@
-In week 3, I started working on integrating the relevant code I wrote so far into the main Spotlight codebase. 
+In week 3 (8th to 14th June), I started working on integrating the relevant code I wrote so far into the main Spotlight codebase. 
 
 ## Adding breeze, moving to Scala 2.10
 The hard part here was not really writing the code per se, but more integrating it and its dependencies into Spotlight. I'm using Breeze for different linear algebra operations and reading csv data into matrices, and some functionality I was making use of was not added until version `0.10`. That version also needs at least Scala version `2.10`, and Spotlight currently runs on Scala `2.9.x`. Luckily [tgalery](https://github.com/tgalery) already has a branch migrating Spotlight to `2.10`, so after some back and forth in git I finally created a branch off of one of his branches, which I'm now working on. 
