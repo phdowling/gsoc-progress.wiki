@@ -1,1 +1,3 @@
 Last week (July 13th to July 19th) I got the `eval` module to run with my setup so that the performance of the vector model in its current form could be compared to some baseline versions.
+
+Specifically, I updated `EvaluateParagraphDisambiguator` to run with the `DBTwoStepDisambiguator`. I'm using a Milne-Written corpus from [http://cogcomp.cs.illinois.edu/Data/ACL2011WikificationData.zip](http://cogcomp.cs.illinois.edu/Data/ACL2011WikificationData.zip). 
