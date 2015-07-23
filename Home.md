@@ -13,3 +13,5 @@
 [[Week 6|Week 6]]: Full integration of vector based disambiguation into Spotlight
 
 [[Week 7|Week 7]]: Implemented MemoryVectorStore for faster loading
+
+[[Week 8|Week 8]]: Evaluation module up and running
