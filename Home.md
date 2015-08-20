@@ -15,3 +15,6 @@
 [[Week 7|Week 7]]: Implemented MemoryVectorStore for faster loading
 
 [[Week 8|Week 8]]: Evaluation module up and running
+
+## Final summary
+[[See here| Final Summary]]
