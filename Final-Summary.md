@@ -54,5 +54,50 @@ MAVEN_OPTS='-Xmx15G' mvn -pl eval exec:java -Dexec.mainClass=org.dbpedia.spotlig
 Note that you need to have a file with labelled data to run evaluation (which ideally should not be the same as the labelled data you trained your weights on). I used the MilneWritten corpus from [http://cogcomp.cs.illinois.edu/Data/ACL2011WikificationData.zip](http://cogcomp.cs.illinois.edu/Data/ACL2011WikificationData.zip), unpacked and placed in `spotlight-model-data/evaldata`. If you use a different data set, you may need to adjust `EvaluateParagraphDisambiguator.scala` to use the correct wrapper for it.
 
 ## Specifying/changing/adding features used for disambiguation
+By default (in the current implementation), Spotlight will use an LLM with the following set of features for disambiguation: `P(s|e), P(c|e), P(e), resource==sf, bias`. The first refer to probabilities related to entities, surface forms and context words, where `P(c|e)` is calculated via the `VectorContextSimilarity` if vectors are supplied. The `resource==sf` feature is in fact not binary, but a string similarity of resource name and surface form. The `bias` feature is simply 1.
 
+You can add or remove features by editing `SpotlightModel.featureNames` and re-compiling (it may be worth implementing this as a run-time config option later on). To add a new feature, choose a name for it, add it to `SpotlightModel.featureNames`, and add the code for actually adding the feature in `DBTwoStepDisambiguator`. There, it's important to add the feature to both the NIL entities and the resource occurrences, like so:
+```scala
+eNIL.setFeature(new Score("bias", MathUtil.ln(1)))
+...
+resOcc.setFeature(new Score("bias", MathUtil.ln(1)))
+```
 ## Performance
+Currently, the new vector model with LLM weights appears to perform significantly better than `GenerativeContextSimilarity` based approach with no weights. However, training LLM weights while still using the old context vector model gives a performance boost leading to performance that is nearly on-par with the Word2Vec based model.
+
+```
+# This is the old standard, generative with no weighting
+Corpus: MilneWitten
+Number of occs: 706 (original), 706 (processed)
+Disambiguator: Database-backed 2 Step disambiguator (GenerativeContextSimilarity, UnweightedMixture[P(e),P(c|e),P(s|e)])
+Correct URI not found = 119 / 706 = 0.169
+Accuracy = 501 / 706 = 0.710
+Global MRR: 0.7532682311815659
+Elapsed time: 2 sec
+============================
+# best performance with new vector model and LLM weights (note that training corpus was unstemmed)
+Corpus: MilneWitten
+Number of occs: 706 (original), 706 (processed)
+Disambiguator: Database-backed 2 Step disambiguator (VectorContextSimilarity, LogLinearFeatureMixture[P(s|e) * 0.1796697588400392 P(c|e) * 0.40218269519216054 P(e) * 0.20003776257905212 resource==sf * -0.04109785859938164 bias * 0.17701192478936645])
+Correct URI not found = 126 / 706 = 0.178
+Accuracy = 542 / 706 = 0.768
+Global MRR: 0.7767430791888995
+Elapsed time: 5 sec
+============================
+# Old vector model, but with LLM weights and the newly added features
+Corpus: MilneWitten
+Number of occs: 706 (original), 706 (processed)
+Disambiguator: Database-backed 2 Step disambiguator (GenerativeContextSimilarity, LogLinearFeatureMixture[P(s|e) * 0.37391416006434364 P(c|e) * 0.07140601847073497 P(e) * 0.2616870643056067 resource==sf * 0.07643781575763943 bias * 0.21655494140167517])
+Correct URI not found = 119 / 706 = 0.169
+Accuracy = 541 / 706 = 0.766
+Global MRR: 0.7826520949814514
+Elapsed time: 3 sec
+```
+
+The old model + LLM version outperforms the new model + LLM version in terms of MRR, but not in terms of accuracy. One issue of the new vector model is vocabulary coverage, since not all entities of the training set have trained vectors, largely due to the `entity_min_count` cutoff at model training time.
+
+For performance tuning, the following steps could still be tried:
+   * train a word2vec model with bigger vocabulary (lower `entity_min_count`)
+   * train the word2vec model using a stemmed corpus
+   * train the word2vec model with a bigger vector size (~500 dimensions)
+   * add additional features to the LLM (e.g. `P(e|s),`, which is currently broken the NIL entity)
