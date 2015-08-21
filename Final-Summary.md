@@ -74,7 +74,9 @@ Correct URI not found = 119 / 706 = 0.169
 Accuracy = 501 / 706 = 0.710
 Global MRR: 0.7532682311815659
 Elapsed time: 2 sec
+
 ============================
+
 # best performance with new vector model and LLM weights (note that training corpus was unstemmed)
 Corpus: MilneWitten
 Number of occs: 706 (original), 706 (processed)
@@ -83,7 +85,9 @@ Correct URI not found = 126 / 706 = 0.178
 Accuracy = 542 / 706 = 0.768
 Global MRR: 0.7767430791888995
 Elapsed time: 5 sec
+
 ============================
+
 # Old vector model, but with LLM weights and the newly added features
 Corpus: MilneWitten
 Number of occs: 706 (original), 706 (processed)
